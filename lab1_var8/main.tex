@@ -1,0 +1,350 @@
+\documentclass[a4paper, 12pt]{article}
+
+% Добавляем новые пакеты
+\usepackage[english, russian]{babel}    % Пакет для поддержки русского языка
+\usepackage[T1, T2A]{fontenc}           % Загружаем пакет с поддержкой кирилицы
+\usepackage[utf8]{inputenc}             % Загружаем пакет с поддержкой кодировки файла и символов
+\usepackage{ragged2e}                   % Загружаем пакет для выравнивания текста
+\usepackage{graphicx}                   % Загружаем пакет для добавления различной графики (pdf, jpg, png)
+\usepackage{import}                     % Загружаем пакет для продвинутого импорта, в частности изображений pdf_tex из графического редактора inkscape (\import{<path to file>}{<filename>.pdf_tex})
+\usepackage{subcaption}                 % Пакет для поддержки сетки из фигур, например в две колонки или матрицей
+\usepackage{float}                      % Пакет для улучшенного размещения изображенией (ниже используется опция H в команде \begin{figure}[H])
+\usepackage{geometry}                   % Пакет для управления отступами на странице (см. далее вызываем \geometry)
+\usepackage{amsmath}                    % Добавляем крутую поддержку математики, в частности /align
+\usepackage{amsfonts}                   % Пкет с мтематическими шрифтами вроде \mathbb и др.
+\usepackage{tabu}                       % Пакет с прокаченными таблицами
+\usepackage{booktabs}                   % Крутые вертикальные разделители
+\usepackage[dvipsnames]{xcolor}         % Рассширенная поддержка цветов
+\usepackage[colorlinks]{hyperref}
+\usepackage{indentfirst}                % Пакет, чтобы починить красную строку
+\usepackage{listings}                   % Поддержка листингов, оформления кода программы
+\usepackage{src/vpdtitle}               % Титульный лист (смотри файл vpdtitle.sty)
+
+\usepackage{titletoc}
+\dottedcontents{section}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsection}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsubsection}[2.3em]{}{2.3em}{6pt}
+
+% Устанавливает отступы на странице
+\geometry{left=2cm, right=2cm, bottom=2cm, top=2cm}
+
+% Настараиваем красивые цвета для ссылок на формулы, фигуры (изображения) и другие элементы.
+\hypersetup{
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan
+}
+
+% Настраиваем супер красивые листинги с попомщью пакетов listings и xcolor
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=codestyle}
+\lstset{extendedchars=\true}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Заполнение титульного листа
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{
+Практическая работа №1\\[2mm]
+Устойчивость линейных систем\\[2mm]
+Вариант 8
+}
+
+% Тут укажите автора
+\author{-}
+\affil{-}
+
+
+% Впишите данные о том, кто будет проверять работу
+\supervisor{-}
+
+% Краткое описание того, что сделали в работе
+\abstract{
+В работе рассмотрены формы записи линейных стационарных систем. Для системы третьего порядка в пространстве состояний получены функциональная модель <<вход-выход>> и передаточная функция. Для системы в форме <<вход-выход>> построена каноническая модель в пространстве состояний. Для неустойчивой системы с единичной матрицей управления найдена граница $k^*$ коэффициента обратной связи $u = kx$, выполнено численное моделирование разомкнутой и замкнутой систем.
+}
+
+% Подберите 3-5 ключевых слова, отличающих эту работу от всех остальных
+\keywords{
+линейная система, пространство состояний, передаточная функция, тождество Гамильтона--Кэли, стабилизация.
+}
+
+\date{\today}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Начала всего-всего текста. Здесь идет сам документ, все пишется именно сюда
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+\section{Задание №1}
+
+\subsection{Постановка задачи}
+Дана каноническая модель непрерывной системы в пространстве состояний с нулевыми начальными данными:
+\begin{equation}\label{eq:ss1}
+    \begin{cases}
+        \dot{x} = Ax + bu,\\
+        y = Cx,
+    \end{cases}
+\end{equation}
+где $x(t) \in \mathbb{R}^3$, $u(t) \in \mathbb{R}$, $y(t) \in \mathbb{R}$,
+\begin{equation*}
+    A = \begin{pmatrix}-1 & 2 & 0\\0 & 0 & -1\\-2 & 2 & 3\end{pmatrix}, \qquad b = \begin{pmatrix}2\\1\\0\end{pmatrix}, \qquad C = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}.
+\end{equation*}
+Требуется перейти к функциональной модели <<вход-выход>> и построить передаточную функцию системы.
+
+\subsection{Характеристический многочлен}
+Характеристический многочлен матрицы $A$:
+\begin{equation*}
+    a(\lambda) = \det(\lambda I - A) = \det \begin{pmatrix}\lambda + 1 & -2 & 0\\0 & \lambda & 1\\2 & -2 & \lambda - 3\end{pmatrix} = \lambda^3 - 2\lambda^2 - \lambda - 2.
+\end{equation*}
+В обозначениях $a(\lambda) = \lambda^3 + a_1\lambda^2 + a_2\lambda + a_3$ имеем $a_1 = -2$, $a_2 = -1$, $a_3 = -2$.
+
+По тождеству Гамильтона--Кэли многочлен $a(\lambda)$ аннулирует матрицу $A$: $a(A) = A^3 + a_1A^2 + a_2A + a_3I = 0$.
+
+\subsection{Переход к форме <<вход-выход>>}
+Строим систему многочленов, рекуррентно выводимых из $a(\lambda)$:
+\begin{align*}
+    a^{(1)}(\lambda) &= \bigl(a(\lambda) - a(0)\bigr)\lambda^{-1} = \lambda^2 - 2\lambda - 1,\\
+    a^{(2)}(\lambda) &= \bigl(a^{(1)}(\lambda) - a^{(1)}(0)\bigr)\lambda^{-1} = \lambda - 2,\\
+    a^{(3)}(\lambda) &= \bigl(a^{(2)}(\lambda) - a^{(2)}(0)\bigr)\lambda^{-1} = 1.
+\end{align*}
+Дифференцируя выход $y = Cx$ вдоль решений системы \eqref{eq:ss1}, умножая производные на коэффициенты $a(\lambda)$ и складывая, получаем
+\begin{equation}\label{eq:io-general}
+    a\!\left(\tfrac{d}{dt}\right) y = \underbrace{C\,a(A)\,x}_{=0} + C a^{(1)}(A) b\, u + C a^{(2)}(A) b\, \dot{u} + C a^{(3)}(A) b\, \ddot{u}.
+\end{equation}
+Вычисляем матрицы:
+\begin{equation*}
+    A^2 = \begin{pmatrix}1 & -2 & -2\\2 & -2 & -3\\-4 & 2 & 7\end{pmatrix},
+\end{equation*}
+\begin{align*}
+    a^{(1)}(A) &= A^2 - 2A - I = \begin{pmatrix}2 & -6 & -2\\2 & -3 & -1\\0 & -2 & 0\end{pmatrix},\\
+    a^{(2)}(A) &= A - 2I = \begin{pmatrix}-3 & 2 & 0\\0 & -2 & -1\\-2 & 2 & 1\end{pmatrix},\\
+    a^{(3)}(A) &= I.
+\end{align*}
+Так как $C = \begin{pmatrix} 0 & 0 & 1\end{pmatrix}$, произведение $C a^{(k)}(A)$ есть третья строка матрицы $a^{(k)}(A)$:
+\begin{align*}
+    C a^{(1)}(A) b &= \begin{pmatrix}0 & -2 & 0\end{pmatrix} \begin{pmatrix}2\\1\\0\end{pmatrix} = -2,\\
+    C a^{(2)}(A) b &= \begin{pmatrix}-2 & 2 & 1\end{pmatrix} \begin{pmatrix}2\\1\\0\end{pmatrix} = -2,\\
+    C a^{(3)}(A) b &= C b = 0.
+\end{align*}
+Подставляя в \eqref{eq:io-general}, получаем функциональную модель <<вход-выход>>:
+\begin{equation}\label{eq:io1}
+    \boxed{\;\dddot{y} - 2\ddot{y} - \dot{y} - 2y = - 2\dot{u} - 2u\;}
+\end{equation}
+
+\subsection{Передаточная функция}
+Применяя преобразование Лапласа к \eqref{eq:io1} при нулевых начальных данных, получаем $a(\lambda)\tilde{y} = b(\lambda)\tilde{u}$, откуда
+\begin{equation}\label{eq:W1}
+    \boxed{\;W(\lambda) = \frac{b(\lambda)}{a(\lambda)} = \frac{- 2\lambda - 2}{\lambda^3 - 2\lambda^2 - \lambda - 2}\;}
+\end{equation}
+
+\textbf{Проверка.} Найдём передаточную функцию непосредственно по модели в пространстве состояний: $W(\lambda) = C(\lambda I - A)^{-1} b$. Обратная матрица равна $(\lambda I - A)^{-1} = \operatorname{adj}(\lambda I - A) / a(\lambda)$, и из-за вида $C$ нужна только третья строка присоединённой матрицы:
+\begin{equation*}
+    C \operatorname{adj}(\lambda I - A) = \begin{pmatrix}- 2 \lambda & 2 \lambda - 2 & \lambda^{2} + \lambda\end{pmatrix}.
+\end{equation*}
+Тогда
+\begin{equation*}
+    W(\lambda) = \frac{C \operatorname{adj}(\lambda I - A)\, b}{a(\lambda)} = \frac{- 2\lambda - 2}{\lambda^3 - 2\lambda^2 - \lambda - 2},
+\end{equation*}
+что совпадает с \eqref{eq:W1}. Числитель и знаменатель общих корней не имеют, сокращений нет, порядок передаточной функции равен порядку системы.
+
+Полюсы передаточной функции (собственные числа матрицы $A$):
+\begin{equation*}
+    \lambda_1 = 2.6590,\quad \lambda_2 = -0.3295 - 0.8023i,\quad \lambda_3 = -0.3295 + 0.8023i.
+\end{equation*}
+Нули: $\mu_1 = -1.0000$. Число полюсов с положительной вещественной частью: 1, следовательно, исходная система без управления неустойчива.
+
+\newpage
+\section{Задание №2}
+
+\subsection{Постановка задачи}
+Дана функциональная модель непрерывной системы в форме <<вход-выход>>, $u(t) \in \mathbb{R}$, $y(t) \in \mathbb{R}$, начальные данные нулевые:
+\begin{equation}\label{eq:io2}
+    \dddot{y} + \ddot{y} + 3\dot{y} - 3y = \ddot{u} + 5u.
+\end{equation}
+Требуется перейти к канонической модели в пространстве состояний.
+
+\subsection{Решение}
+Сопоставляя \eqref{eq:io2} с общим видом
+$\dddot{y} + a_1\ddot{y} + a_2\dot{y} + a_3 y = b_1\ddot{u} + b_2\dot{u} + b_3 u$,
+находим коэффициенты:
+\begin{equation*}
+    a_1 = 1,\quad a_2 = 3,\quad a_3 = -3, \qquad b_1 = 1,\quad b_2 = 0,\quad b_3 = 5.
+\end{equation*}
+Вводим переменные состояния:
+\begin{align*}
+    x_1 &= y,\\
+    x_2 &= \dot{y} + a_1 y - b_1 u = \dot y + y - u,\\
+    x_3 &= \ddot{y} + a_1\dot{y} + a_2 y - b_1\dot{u} - b_2 u = \ddot y + \dot y + 3y - \dot u.
+\end{align*}
+Дифференцируем их; для $\dot{x}_3$ используем исходное уравнение \eqref{eq:io2}:
+\begin{align*}
+    \dot{x}_1 &= \dot{y} = - x_1 + x_2 + u,\\
+    \dot{x}_2 &= \ddot y + \dot y - \dot u = - 3x_1 + x_3,\\
+    \dot{x}_3 &= \dddot y + \ddot y + 3\dot y - \ddot u = 3x_1 + 5u.
+\end{align*}
+В матричном виде получаем каноническую модель в пространстве состояний:
+\begin{equation}\label{eq:ss2}
+    \boxed{\;
+    \begin{cases}
+        \dot{x} = Ax + Bu,\\
+        y = Cx,
+    \end{cases}
+    \qquad
+    A = \begin{pmatrix}-1 & 1 & 0\\-3 & 0 & 1\\3 & 0 & 0\end{pmatrix},\quad B = \begin{pmatrix}1\\0\\5\end{pmatrix},\quad C = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}\;}
+\end{equation}
+Матрица $A$ имеет форму Фробениуса: в первом столбце стоят коэффициенты $-a_i$, над главной диагональю единицы.
+
+\textbf{Проверка.} Передаточная функция модели \eqref{eq:ss2}:
+\begin{equation*}
+    W(\lambda) = C(\lambda I - A)^{-1}B = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix} \begin{pmatrix}\lambda + 1 & -1 & 0\\3 & \lambda & -1\\-3 & 0 & \lambda\end{pmatrix}^{-1} \begin{pmatrix}1\\0\\5\end{pmatrix} = \frac{\lambda^2 + 5}{\lambda^3 + \lambda^2 + 3\lambda - 3}.
+\end{equation*}
+Она совпадает с передаточной функцией исходного уравнения \eqref{eq:io2}, то есть модели эквивалентны по входу и выходу.
+
+\newpage
+\section{Задание №3}
+
+\subsection{Постановка задачи}
+Дана система в пространстве состояний
+\begin{equation}\label{eq:ss3}
+    \dot{x} = Ax + Bu,
+\end{equation}
+где $x \in \mathbb{R}^3$, $B$ --- единичная матрица размера $3\times 3$,
+\begin{equation*}
+    A = \begin{pmatrix}3 & 2 & 1\\1 & 0 & -1\\4 & 2 & -3\end{pmatrix}.
+\end{equation*}
+Требуется промоделировать систему с ненулевыми начальными данными, найти такое $k^*$, что при любых $k < k^*$ обратная связь $u = kx$ обеспечивает асимптотическую устойчивость замкнутой системы, найти собственные числа замкнутой системы и построить графики решений.
+
+\subsection{Разомкнутая система}
+Характеристический многочлен матрицы $A$:
+\begin{equation*}
+    \det(\lambda I - A) = \lambda^3 - 13\lambda - 6.
+\end{equation*}
+Его корни (собственные числа $A$):
+\begin{equation*}
+    \lambda_1 = 3.8173,\quad \lambda_2 = -0.4695,\quad \lambda_3 = -3.3478.
+\end{equation*}
+Число собственных чисел с положительной вещественной частью: 1. Условие $\operatorname{Re}\lambda_i < 0$ нарушено, поэтому система \eqref{eq:ss3} при $u = 0$ неустойчива.
+
+Моделирование выполнено при начальных данных $x(0) = \begin{pmatrix}1 & -1 & 2\end{pmatrix}^{T}$ методом Рунге--Кутты порядка 4(5) (схема Дорманда--Принса, используемая в \texttt{ode45}). Решение разомкнутой системы показано на рисунке~\ref{fig:open}: компоненты вектора состояния неограниченно растут, к моменту $t = 1.0$ величина $\max_i |x_i|$ достигает $24.3$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/open.pdf}
+    \caption{Решение разомкнутой системы ($u = 0$)}
+    \label{fig:open}
+\end{figure}
+
+\subsection{Стабилизирующая обратная связь}
+Подставляя $u = kx$, $k \in \mathbb{R}$, в \eqref{eq:ss3}, получаем замкнутую систему
+\begin{equation}\label{eq:closed}
+    \dot{x} = Ax + kIx = (A + kI)x = \tilde{A}x.
+\end{equation}
+Так как $\det(\tilde\lambda I - \tilde A) = \det\bigl((\tilde\lambda - k)I - A\bigr)$, собственные числа матриц $A$ и $\tilde{A}$ связаны соотношением
+\begin{equation*}
+    \tilde{\lambda}_i = \lambda_i + k, \qquad i = 1, 2, 3.
+\end{equation*}
+Замкнутая система асимптотически устойчива тогда и только тогда, когда $\operatorname{Re}\lambda_i + k < 0$ для всех $i$, то есть при $k < k^*$, где
+\begin{equation*}
+    \boxed{\;k^* = -\max_i \operatorname{Re}\lambda_i = -\max\{3.8173,\ -0.4695,\ -3.3478\} = -3.8173\;}
+\end{equation*}
+
+Выберем $k = k^* - 1 = -4.8173 < k^*$. Матрица замкнутой системы:
+\begin{equation*}
+    \tilde{A} = A + kI = \begin{pmatrix}-1.8173 & 2.0000 & 1.0000\\1.0000 & -4.8173 & -1.0000\\4.0000 & 2.0000 & -7.8173\end{pmatrix}.
+\end{equation*}
+Её собственные числа:
+\begin{equation*}
+    \tilde\lambda_1 = -1.0000,\quad \tilde\lambda_2 = -5.2868,\quad \tilde\lambda_3 = -8.1651.
+\end{equation*}
+Все они лежат в левой полуплоскости, замкнутая система асимптотически устойчива. Решение при тех же начальных данных показано на рисунке~\ref{fig:closed}: все компоненты стремятся к нулю, к моменту $t = 8.0$ величина $\max_i|x_i|$ не превосходит $1.8\cdot 10^{-4}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/closed.pdf}
+    \caption{Решение замкнутой системы при $k = k^* - 1 = -4.8173$}
+    \label{fig:closed}
+\end{figure}
+
+Для проверки того, что найденная граница точная, на рисунке~\ref{fig:bound} приведено решение при $k = k^*$. В этом случае наибольшая вещественная часть собственных чисел $\tilde{A}$ равна нулю: решение остаётся ограниченным, но к нулю не стремится, асимптотической устойчивости нет.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figs/bound.pdf}
+    \caption{Решение замкнутой системы в граничном случае $k = k^* = -3.8173$}
+    \label{fig:bound}
+\end{figure}
+
+\subsection{Скрипт MATLAB}
+Скрипт для воспроизведения результатов задания в MATLAB (\texttt{eig}, \texttt{ode45}, \texttt{plot}) приведён в листинге~\ref{lst:m}.
+
+\begin{lstlisting}[language=Matlab, caption={Моделирование и стабилизация системы}, label={lst:m}]
+% Practical work 1, task 3: stabilization of x' = Ax + Bu, B = I, u = kx
+clear; clc; close all;
+
+A  = [3 2 1; 1 0 -1; 4 2 -3];
+x0 = [1; -1; 2];                 % nonzero initial conditions
+opts = odeset('RelTol', 1e-8, 'AbsTol', 1e-10);
+
+% --- open-loop system (u = 0)
+lambda = eig(A)                  % eigenvalues of A
+[t1, x1] = ode45(@(t, x) A*x, [0 1.0], x0, opts);
+
+% --- stabilizing feedback u = kx
+k_star = -max(real(lambda))      % gain bound
+k      = k_star - 1;             % any k < k_star
+Ac     = A + k*eye(3);           % closed-loop matrix
+lambda_c = eig(Ac)               % eigenvalues of the closed-loop system
+[t2, x2] = ode45(@(t, x) Ac*x, [0 8.0], x0, opts);
+
+% --- boundary case k = k_star
+[t3, x3] = ode45(@(t, x) (A + k_star*eye(3))*x, [0 2*8.0], x0, opts);
+
+T = {t1, t2, t3}; X = {x1, x2, x3};
+names = {'Open-loop system', 'Closed-loop system, k = k^* - 1', 'Boundary case, k = k^*'};
+for i = 1:3
+    figure; hold on;
+    plot(T{i}, X{i}(:,1), 'b-',  'LineWidth', 1.5);
+    plot(T{i}, X{i}(:,2), 'r--', 'LineWidth', 1.5);
+    plot(T{i}, X{i}(:,3), 'g-.', 'LineWidth', 1.5);
+    hold off; grid on;
+    xlabel('t'); ylabel('x(t)'); title(names{i});
+    legend('x_1', 'x_2', 'x_3');
+end
+\end{lstlisting}
+
+\newpage
+\section{Выводы}
+\begin{enumerate}
+    \item Для системы в пространстве состояний с помощью тождества Гамильтона--Кэли получена модель <<вход-выход>> $\dddot{y} - 2\ddot{y} - \dot{y} - 2y = - 2\dot{u} - 2u$ и передаточная функция $W(\lambda) = \dfrac{- 2\lambda - 2}{\lambda^3 - 2\lambda^2 - \lambda - 2}$. Результат подтверждён прямым вычислением $C(\lambda I - A)^{-1}b$.
+    \item Для уравнения <<вход-выход>> построена каноническая модель в пространстве состояний с матрицей Фробениуса; совпадение передаточных функций подтверждает эквивалентность моделей.
+    \item Система из задания 3 неустойчива: $\max_i\operatorname{Re}\lambda_i = 3.8173 > 0$. Обратная связь $u = kx$ сдвигает все собственные числа на $k$, поэтому замкнутая система асимптотически устойчива при $k < k^* = -3.8173$. Моделирование при $k = k^* - 1$ и $k = k^*$ согласуется с этим выводом.
+\end{enumerate}
+
+\end{document}

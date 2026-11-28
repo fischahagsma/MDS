@@ -1,0 +1,445 @@
+\documentclass[a4paper, 12pt]{article}
+
+% Добавляем новые пакеты
+\usepackage[english, russian]{babel}    % Пакет для поддержки русского языка
+\usepackage[T1, T2A]{fontenc}           % Загружаем пакет с поддержкой кирилицы
+\usepackage[utf8]{inputenc}             % Загружаем пакет с поддержкой кодировки файла и символов
+\usepackage{ragged2e}                   % Загружаем пакет для выравнивания текста
+\usepackage{graphicx}                   % Загружаем пакет для добавления различной графики (pdf, jpg, png)
+\usepackage{import}                     % Загружаем пакет для продвинутого импорта, в частности изображений pdf_tex из графического редактора inkscape (\import{<path to file>}{<filename>.pdf_tex})
+\usepackage{subcaption}                 % Пакет для поддержки сетки из фигур, например в две колонки или матрицей
+\usepackage{float}                      % Пакет для улучшенного размещения изображенией (ниже используется опция H в команде \begin{figure}[H])
+\usepackage{geometry}                   % Пакет для управления отступами на странице (см. далее вызываем \geometry)
+\usepackage{amsmath}                    % Добавляем крутую поддержку математики, в частности /align
+\usepackage{amsfonts}                   % Пкет с мтематическими шрифтами вроде \mathbb и др.
+\usepackage{tabu}                       % Пакет с прокаченными таблицами
+\usepackage{booktabs}                   % Крутые вертикальные разделители
+\usepackage[dvipsnames]{xcolor}         % Рассширенная поддержка цветов
+\usepackage[colorlinks]{hyperref}
+\usepackage{indentfirst}                % Пакет, чтобы починить красную строку
+\usepackage{listings}                   % Поддержка листингов, оформления кода программы
+\usepackage{src/vpdtitle}               % Титульный лист (смотри файл vpdtitle.sty)
+
+\usepackage{titletoc}
+\dottedcontents{section}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsection}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsubsection}[2.3em]{}{2.3em}{6pt}
+
+% Устанавливает отступы на странице
+\geometry{left=2cm, right=2cm, bottom=2cm, top=2cm}
+
+% Настараиваем красивые цвета для ссылок на формулы, фигуры (изображения) и другие элементы.
+\hypersetup{
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan
+}
+
+% Настраиваем супер красивые листинги с попомщью пакетов listings и xcolor
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=codestyle}
+\lstset{extendedchars=\true}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Заполнение титульного листа
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{
+Практическая работа №2\\[2mm]
+Устойчивость нелинейных систем\\[2mm]
+Вариант 8
+}
+
+% Тут укажите автора
+\author{-}
+\affil{-}
+
+
+% Впишите данные о том, кто будет проверять работу
+\supervisor{-}
+
+% Краткое описание того, что сделали в работе
+\abstract{
+В работе исследована устойчивость нелинейных систем второго порядка. Для системы с нелинейностью $\operatorname{arctg} x$ найдено положение равновесия, выполнена линеаризация, глобальная асимптотическая устойчивость доказана методом функций Ляпунова. Для двух систем типа Лурье проверены условия кругового критерия и критерия Попова. Аналитические выводы подтверждены численным моделированием.
+}
+
+% Подберите 3-5 ключевых слова, отличающих эту работу от всех остальных
+\keywords{
+нелинеаризация, функция Ляпунова, система Лурье, круговой критерий, критерий Попова.
+}
+
+\date{\today}
+
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\tgh}{\operatorname{th}}
+\newcommand{\re}{\operatorname{Re}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Начала всего-всего текста. Здесь идет сам документ, все пишется именно сюда
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+\section{Задание №1}
+
+\subsection{Постановка задачи}
+Дана нелинейная система
+\begin{equation}\label{eq:nl}
+    \begin{cases}
+        \dot{x} = -4x + 2y - \arctg x,\\
+        \dot{y} = -2x - 2y.
+    \end{cases}
+\end{equation}
+Требуется:
+\begin{itemize}
+    \item найти её положения равновесия;
+    \item линеаризовать систему около одного из положений равновесия и исследовать полученную систему на устойчивость;
+    \item доказать устойчивость исходной системы методом функций Ляпунова;
+    \item построить графики исходной и линеаризованной систем.
+\end{itemize}
+
+\subsection{Положения равновесия}
+Положения равновесия находятся из условия $f(x^*) = 0$:
+\begin{equation*}
+    \begin{cases}
+        -4x + 2y - \arctg x = 0,\\
+        -2x - 2y = 0.
+    \end{cases}
+\end{equation*}
+Из второго уравнения $y = -x$. Подстановка в первое даёт
+\begin{equation*}
+    -6x - \arctg x = 0 \quad\Longleftrightarrow\quad \arctg x = -6x.
+\end{equation*}
+Функция $g(x) = 6x + \arctg x$ строго возрастает, так как $g'(x) = 6 + \dfrac{1}{1+x^2} > 0$, и $g(0) = 0$. Следовательно, уравнение имеет единственный корень $x = 0$, и система \eqref{eq:nl} имеет единственное положение равновесия
+\begin{equation*}
+    (x^*, y^*) = (0, 0).
+\end{equation*}
+
+\subsection{Линеаризация}
+Матрица Якоби правой части системы \eqref{eq:nl}:
+\begin{equation*}
+    J(x, y) = \begin{pmatrix} -4 - \dfrac{1}{1+x^2} & 2\\[3mm] -2 & -2 \end{pmatrix}.
+\end{equation*}
+В положении равновесия $(0, 0)$ получаем линеаризованную систему
+\begin{equation}\label{eq:lin}
+    \begin{pmatrix}\dot{x}\\ \dot{y}\end{pmatrix} = A \begin{pmatrix}x\\ y\end{pmatrix}, \qquad
+    A = J(0, 0) = \begin{pmatrix} -5 & 2\\ -2 & -2 \end{pmatrix}.
+\end{equation}
+Собственные числа матрицы $A$:
+\begin{equation*}
+    \det(\lambda I - A) = \begin{vmatrix} \lambda + 5 & -2\\ 2 & \lambda + 2 \end{vmatrix} = \lambda^2 + 7\lambda + 14 = 0
+    \quad\Longrightarrow\quad
+    \lambda_{1,2} = -\frac{7}{2} \pm \frac{\sqrt{7}}{2}\, i \approx -3.5 \pm 1.3229\, i.
+\end{equation*}
+Собственные числа комплексно-сопряжённые, $\re\lambda_{1,2} = -3.5 < 0$. Линеаризованная система \eqref{eq:lin} асимптотически устойчива, положение равновесия --- устойчивый фокус. Так как вещественные части собственных чисел отличны от нуля, положение равновесия $(0,0)$ исходной системы \eqref{eq:nl} локально асимптотически устойчиво и имеет тот же тип.
+
+\subsection{Метод функций Ляпунова}
+Линеаризация даёт только локальный результат. Для исследования глобальной устойчивости возьмём функцию Ляпунова
+\begin{equation*}
+    V(x, y) = x^2 + y^2.
+\end{equation*}
+Она положительно определена, $V(0,0) = 0$, и радиально не ограничена: $V \to \infty$ при $\|(x,y)\| \to \infty$. Производная в силу системы \eqref{eq:nl}:
+\begin{align*}
+    \dot{V} &= 2x\dot{x} + 2y\dot{y} = 2x(-4x + 2y - \arctg x) + 2y(-2x - 2y) =\\
+            &= -8x^2 + 4xy - 2x\arctg x - 4xy - 4y^2 = -8x^2 - 4y^2 - 2x\arctg x.
+\end{align*}
+Знаки $x$ и $\arctg x$ совпадают, поэтому $x\arctg x \geq 0$ при всех $x$. Тогда
+\begin{equation*}
+    \dot{V} \leq -8x^2 - 4y^2 < 0 \qquad \forall (x, y) \in \mathbb{R}^2 \setminus \{0\}.
+\end{equation*}
+Условия теоремы об асимптотической устойчивости выполнены во всём пространстве, функция $V$ радиально не ограничена. Следовательно, нулевое решение системы \eqref{eq:nl} глобально асимптотически устойчиво.
+
+Дополнительно из оценки $\dot{V} \leq -4V$ следует $V(t) \leq V(0)e^{-4t}$, то есть $\|(x(t), y(t))\| \leq \|(x(0), y(0))\|\, e^{-2t}$: сходимость экспоненциальная.
+
+\subsection{Графики}
+Моделирование выполнено методом Рунге--Кутты порядка 4(5) (схема Дорманда--Принса, как в \texttt{ode45}). Начальные данные: $x(0) = 4$, $y(0) = -3$. Решения линеаризованной и исходной систем показаны на рисунке~\ref{fig:t1time}. Обе системы сходятся к нулю; наибольшее расхождение между решениями на интервале моделирования составляет $0.13$ и приходится на начальный участок, где $|x|$ велико и $\arctg x$ заметно отличается от $x$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figs/t1_time.pdf}
+    \caption{Решения при $x(0) = 4$, $y(0) = -3$: (а) линеаризованная система; (б) исходная система}
+    \label{fig:t1time}
+\end{figure}
+
+Фазовые траектории обеих систем для восьми начальных точек приведены на рисунке~\ref{fig:t1phase}. Все траектории стягиваются к началу координат; вблизи нуля траектории исходной и линеаризованной систем практически совпадают.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figs/t1_phase.pdf}
+    \caption{Фазовые траектории исходной и линеаризованной систем}
+    \label{fig:t1phase}
+\end{figure}
+
+\newpage
+\section{Задание №2}
+
+\subsection{Постановка задачи}
+Дана нелинейная система
+\begin{equation}\label{eq:lurie2}
+    \dot{x} = Ax + b\xi, \qquad \sigma = c^{T}x, \qquad \xi = \varphi(\sigma),
+\end{equation}
+где
+\begin{equation*}
+    A = \begin{pmatrix} 1 & -2\\ 4 & -2 \end{pmatrix}, \quad
+    b = \begin{pmatrix} 0\\ 1 \end{pmatrix}, \quad
+    c = \begin{pmatrix} 1\\ 0 \end{pmatrix}, \quad
+    \xi = \frac{e^{0.5\sigma} - e^{-0.5\sigma}}{e^{0.5\sigma} + e^{-0.5\sigma}} = \tgh 0.5\sigma.
+\end{equation*}
+Требуется с помощью кругового критерия доказать экспоненциальную устойчивость системы \eqref{eq:lurie2}.
+
+\subsection{Проверка условий кругового критерия}
+
+\textbf{1) Секторное условие:} $\mu_1 \leq \varphi(\sigma)/\sigma \leq \mu_2$ при $\sigma \neq 0$.
+
+Функция $\varphi(\sigma) = \tgh 0.5\sigma$ нечётная, $\varphi(0) = 0$, её производная
+\begin{equation*}
+    \varphi'(\sigma) = \frac{0.5}{\operatorname{ch}^2 0.5\sigma} \in (0,\; 0.5],
+\end{equation*}
+причём максимум $0.5$ достигается при $\sigma = 0$. Так как $\varphi(\sigma) = \int_0^{\sigma}\varphi'(s)\,ds$, для всех $\sigma \neq 0$ имеем
+\begin{equation*}
+    0 < \frac{\tgh 0.5\sigma}{\sigma} \leq 0.5.
+\end{equation*}
+Следовательно, $\mu_1 = 0$, $\mu_2 = 0.5$. Секторное условие выполнено (рисунок~\ref{fig:t2sector}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figs/t2_sector.pdf}
+    \caption{Круговой критерий: выполнение секторного условия}
+    \label{fig:t2sector}
+\end{figure}
+
+\textbf{2) Отсутствие у матрицы $A$ чисто мнимых собственных значений.}
+\begin{equation*}
+    \det(\lambda I - A) = \begin{vmatrix} \lambda - 1 & 2\\ -4 & \lambda + 2 \end{vmatrix} = \lambda^2 + \lambda + 6 = 0
+    \quad\Longrightarrow\quad
+    \lambda_{1,2} = -\frac{1}{2} \pm \frac{\sqrt{23}}{2}\, i.
+\end{equation*}
+$\re\lambda_{1,2} = -0.5 \neq 0$, чисто мнимых собственных значений нет. Условие выполнено.
+
+\textbf{3) Асимптотическая устойчивость линейной системы при $\xi = \mu_0\sigma$, $\mu_0 \in [\mu_1, \mu_2]$.}
+
+Выберем $\mu_0 = \mu_1 = 0$. Тогда система принимает вид $\dot{x} = Ax$. Так как $\re\lambda_{1,2} = -0.5 < 0$, матрица $A$ устойчива, линейная система асимптотически устойчива. Условие выполнено.
+
+\textbf{4) Частотное условие:}
+\begin{equation*}
+    \re\left\{[1 + \mu_1 W(i\omega)]\,[1 + \mu_2 W(i\omega)]^{*}\right\} > 0, \qquad \omega \in [-\infty, +\infty].
+\end{equation*}
+Найдём передаточную функцию $W(\lambda) = c^{T}(A - \lambda I)^{-1}b$:
+\begin{equation*}
+    (A - \lambda I)^{-1} = \begin{pmatrix} 1 - \lambda & -2\\ 4 & -2 - \lambda \end{pmatrix}^{-1}
+    = \frac{1}{\lambda^2 + \lambda + 6}\begin{pmatrix} -\lambda - 2 & 2\\ -4 & 1 - \lambda \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+    W(\lambda) = \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{1}{\lambda^2 + \lambda + 6}\begin{pmatrix} -\lambda - 2 & 2\\ -4 & 1 - \lambda \end{pmatrix} \begin{pmatrix} 0\\ 1 \end{pmatrix}
+    = \frac{2}{\lambda^2 + \lambda + 6}.
+\end{equation*}
+При $\mu_1 = 0$, $\mu_2 = 0.5$ условие принимает вид $\re\{[1 + 0.5W(i\omega)]^{*}\} > 0$. Подставляем $\lambda = i\omega$:
+\begin{align*}
+    \re\left\{[1 + 0.5W(i\omega)]^{*}\right\}
+    &= \re\left\{1 + \frac{1}{6 - \omega^2 + i\omega}\right\}
+     = 1 + \frac{6 - \omega^2}{(6 - \omega^2)^2 + \omega^2} =\\
+    &= \frac{(6 - \omega^2)^2 + \omega^2 + 6 - \omega^2}{(6 - \omega^2)^2 + \omega^2}
+     = \frac{(6 - \omega^2)^2 + 6}{(6 - \omega^2)^2 + \omega^2} > 0.
+\end{align*}
+Числитель не меньше $6$, знаменатель положителен при всех $\omega$ (он обращается в нуль только при одновременном выполнении $\omega^2 = 6$ и $\omega = 0$, что невозможно). При $\omega \to \pm\infty$ выражение стремится к $1 > 0$. Частотное условие выполнено; минимум выражения равен $0.83$ и достигается при $\omega \approx 2.9$ (рисунок~\ref{fig:t2freq}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figs/t2_freq.pdf}
+    \caption{Круговой критерий: левая часть частотного условия}
+    \label{fig:t2freq}
+\end{figure}
+
+Все условия кругового критерия выполнены, следовательно, система \eqref{eq:lurie2} глобально экспоненциально устойчива.
+
+\subsection{Моделирование}
+Решение системы \eqref{eq:lurie2} при $x(0) = (3, -2)^{T}$ показано на рисунке~\ref{fig:t2sim}: компоненты состояния совершают затухающие колебания и стремятся к нулю, что согласуется с выводом критерия.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figs/t2_sim.pdf}
+    \caption{Решение системы задания 2}
+    \label{fig:t2sim}
+\end{figure}
+
+\newpage
+\section{Задание №3}
+
+\subsection{Постановка задачи}
+Дана нелинейная система
+\begin{equation}\label{eq:lurie3}
+    \dot{x} = Ax + b\xi, \qquad \sigma = c^{T}x, \qquad \xi = \varphi(\sigma),
+\end{equation}
+где
+\begin{equation*}
+    A = \begin{pmatrix} -3 & 1\\ 1 & -2 \end{pmatrix}, \quad
+    b = \begin{pmatrix} 0\\ 1 \end{pmatrix}, \quad
+    c = \begin{pmatrix} 1\\ 0 \end{pmatrix}, \quad
+    \xi = \sat\sigma =
+    \begin{cases}
+        \sigma, & |\sigma| < 1,\\
+        \sign\sigma, & |\sigma| \geq 1.
+    \end{cases}
+\end{equation*}
+Требуется с помощью критерия Попова доказать асимптотическую устойчивость системы \eqref{eq:lurie3}.
+
+\subsection{Проверка условий критерия Попова}
+
+\textbf{1) Секторное условие:} $0 \leq \varphi(\sigma)/\sigma \leq \mu_0 \leq \infty$ при $\sigma \neq 0$.
+
+Для функции насыщения
+\begin{equation*}
+    \frac{\sat\sigma}{\sigma} =
+    \begin{cases}
+        1, & 0 < |\sigma| < 1,\\[1mm]
+        \dfrac{1}{|\sigma|} \in (0, 1], & |\sigma| \geq 1.
+    \end{cases}
+\end{equation*}
+Следовательно, $0 < \varphi(\sigma)/\sigma \leq 1$, и $\mu_0 = 1$. Секторное условие выполнено (рисунок~\ref{fig:t3sector}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figs/t3_sector.pdf}
+    \caption{Критерий Попова: выполнение секторного условия}
+    \label{fig:t3sector}
+\end{figure}
+
+\textbf{2) Устойчивость матрицы $A$.}
+\begin{equation*}
+    \det(\lambda I - A) = \begin{vmatrix} \lambda + 3 & -1\\ -1 & \lambda + 2 \end{vmatrix} = \lambda^2 + 5\lambda + 5 = 0
+    \quad\Longrightarrow\quad
+    \lambda_{1,2} = \frac{-5 \pm \sqrt{5}}{2},
+\end{equation*}
+то есть $\lambda_1 \approx -1.3820$, $\lambda_2 \approx -3.6180$. Оба собственных числа вещественные и отрицательные, матрица $A$ устойчива. Условие выполнено.
+
+\textbf{3) Частотное условие:} для некоторого $\nu$ и всех $\omega \in [0, +\infty]$
+\begin{equation*}
+    \mu_0^{-1} + \re\left\{(1 + i\omega\nu)W(i\omega)\right\} > 0.
+\end{equation*}
+Найдём передаточную функцию $W(\lambda) = c^{T}(A - \lambda I)^{-1}b$:
+\begin{equation*}
+    (A - \lambda I)^{-1} = \begin{pmatrix} -3 - \lambda & 1\\ 1 & -2 - \lambda \end{pmatrix}^{-1}
+    = \frac{1}{\lambda^2 + 5\lambda + 5}\begin{pmatrix} -\lambda - 2 & -1\\ -1 & -\lambda - 3 \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+    W(\lambda) = \begin{pmatrix} 1 & 0 \end{pmatrix} \frac{1}{\lambda^2 + 5\lambda + 5}\begin{pmatrix} -\lambda - 2 & -1\\ -1 & -\lambda - 3 \end{pmatrix} \begin{pmatrix} 0\\ 1 \end{pmatrix}
+    = \frac{-1}{\lambda^2 + 5\lambda + 5}.
+\end{equation*}
+Подставляем $\lambda = i\omega$ и домножаем на сопряжённое к знаменателю:
+\begin{align*}
+    \re\left\{(1 + i\omega\nu)W(i\omega)\right\}
+    &= \re\left\{\frac{-(1 + i\omega\nu)}{5 - \omega^2 + 5i\omega}\right\}
+     = \re\left\{\frac{-(1 + i\omega\nu)(5 - \omega^2 - 5i\omega)}{(5 - \omega^2)^2 + 25\omega^2}\right\} =\\
+    &= -\frac{5 - \omega^2 + 5\nu\omega^2}{\omega^4 + 15\omega^2 + 25}.
+\end{align*}
+С учётом $\mu_0^{-1} = 1$:
+\begin{equation*}
+    1 - \frac{5 + (5\nu - 1)\omega^2}{\omega^4 + 15\omega^2 + 25}
+    = \frac{\omega^4 + (16 - 5\nu)\omega^2 + 20}{\omega^4 + 15\omega^2 + 25} > 0.
+\end{equation*}
+Знаменатель положителен при всех $\omega$. Числитель положителен при всех $\omega$, если $16 - 5\nu \geq 0$, то есть при любом $\nu \leq 3.2$. Выберем $\nu = 0$:
+\begin{equation*}
+    \mu_0^{-1} + \re W(i\omega) = \frac{\omega^4 + 16\omega^2 + 20}{\omega^4 + 15\omega^2 + 25} > 0 \qquad \forall \omega \in [0, +\infty].
+\end{equation*}
+При $\omega \to \infty$ выражение стремится к $1 > 0$. Наименьшее значение $0.8$ достигается при $\omega = 0$ (рисунок~\ref{fig:t3freq}). Частотное условие выполнено.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figs/t3_freq.pdf}
+    \caption{Критерий Попова: левая часть частотного условия при $\nu = 0$}
+    \label{fig:t3freq}
+\end{figure}
+
+Все условия критерия Попова выполнены, следовательно, система \eqref{eq:lurie3} глобально асимптотически устойчива.
+
+\subsection{Моделирование}
+Решение системы \eqref{eq:lurie3} при $x(0) = (4, -3)^{T}$ показано на рисунке~\ref{fig:t3sim}. В начальный момент $|\sigma| = |x_1| > 1$, нелинейность работает в режиме насыщения; затем решение входит в линейную зону и монотонно стремится к нулю.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figs/t3_sim.pdf}
+    \caption{Решение системы задания 3}
+    \label{fig:t3sim}
+\end{figure}
+
+\newpage
+\section{Скрипт MATLAB}
+Скрипт для воспроизведения численных результатов в MATLAB приведён в листинге~\ref{lst:m}.
+
+\begin{lstlisting}[language=Matlab, caption={Моделирование систем заданий 1--3}, label={lst:m}]
+% Practical work 2, variant 8: stability of nonlinear systems
+clear; clc; close all;
+opts = odeset('RelTol', 1e-9, 'AbsTol', 1e-11);
+
+%% Task 1: nonlinear system and its linearization at (0, 0)
+f  = @(t, x) [-4*x(1) + 2*x(2) - atan(x(1)); -2*x(1) - 2*x(2)];
+J  = [-5 2; -2 -2];                       % Jacobian at the origin
+eig(J)
+x0 = [4; -3];
+[tl, xl] = ode45(@(t, x) J*x, [0 4], x0, opts);
+[tn, xn] = ode45(f, [0 4], x0, opts);
+figure;
+subplot(1, 2, 1); plot(tl, xl(:,1), 'b-', tl, xl(:,2), 'r--', 'LineWidth', 1.5);
+grid on; xlabel('t'); legend('x', 'y'); title('Linearized system');
+subplot(1, 2, 2); plot(tn, xn(:,1), 'b-', tn, xn(:,2), 'r--', 'LineWidth', 1.5);
+grid on; xlabel('t'); legend('x', 'y'); title('Nonlinear system');
+
+%% Task 2: circle criterion, xi = tanh(0.5*sigma), sector [0, 0.5]
+A = [1 -2; 4 -2]; b = [0; 1]; c = [1; 0];
+eig(A)
+w  = linspace(0, 8, 2000);
+W  = arrayfun(@(w) c' * ((A - 1i*w*eye(2)) \ b), w);
+figure; plot(w, real(1 + 0.5*W), 'b-', 'LineWidth', 1.5);
+grid on; xlabel('\omega'); ylabel('Re[1 + 0.5 W(i\omega)]');
+[t2, x2] = ode45(@(t, x) A*x + b*tanh(0.5*c'*x), [0 12], [3; -2], opts);
+figure; plot(t2, x2(:,1), 'b-', t2, x2(:,2), 'r--', 'LineWidth', 1.5);
+grid on; xlabel('t'); ylabel('x(t)'); legend('x_1', 'x_2');
+
+%% Task 3: Popov criterion, xi = sat(sigma), sector [0, 1], nu = 0
+A = [-3 1; 1 -2]; b = [0; 1]; c = [1; 0];
+sat = @(s) max(min(s, 1), -1);
+eig(A)
+W  = arrayfun(@(w) c' * ((A - 1i*w*eye(2)) \ b), w);
+figure; plot(w, 1 + real(W), 'b-', 'LineWidth', 1.5);
+grid on; xlabel('\omega'); ylabel('1 + Re W(i\omega)');
+[t3, x3] = ode45(@(t, x) A*x + b*sat(c'*x), [0 8], [4; -3], opts);
+figure; plot(t3, x3(:,1), 'b-', t3, x3(:,2), 'r--', 'LineWidth', 1.5);
+grid on; xlabel('t'); ylabel('x(t)'); legend('x_1', 'x_2');
+\end{lstlisting}
+
+\section{Выводы}
+\begin{enumerate}
+    \item Система задания 1 имеет единственное положение равновесия $(0, 0)$. Линеаризованная система имеет собственные числа $-3.5 \pm 1.3229i$, положение равновесия --- устойчивый фокус. С функцией Ляпунова $V = x^2 + y^2$ получено $\dot{V} = -8x^2 - 4y^2 - 2x\arctg x < 0$, что доказывает глобальную асимптотическую устойчивость исходной системы.
+    \item Для системы задания 2 нелинейность $\tgh 0.5\sigma$ лежит в секторе $[0,\ 0.5]$, $W(\lambda) = \dfrac{2}{\lambda^2 + \lambda + 6}$, частотное условие кругового критерия выполнено при всех $\omega$. Система глобально экспоненциально устойчива.
+    \item Для системы задания 3 нелинейность $\sat\sigma$ лежит в секторе $[0,\ 1]$, $W(\lambda) = \dfrac{-1}{\lambda^2 + 5\lambda + 5}$, частотное условие критерия Попова выполнено при $\nu = 0$ (и при любом $\nu \leq 3.2$). Система глобально асимптотически устойчива.
+    \item Численное моделирование во всех трёх заданиях согласуется с аналитическими выводами: решения стремятся к нулю.
+\end{enumerate}
+
+\end{document}
