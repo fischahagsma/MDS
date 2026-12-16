@@ -1,0 +1,13 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Задание №1}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Переход к форме <<вход--выход>>}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Передаточная функция}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Задание №2}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Постановка задачи}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Решение}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Задание №3}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Постановка задачи}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Разомкнутая система}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Стабилизирующая обратная связь}{5}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Выводы}{7}{section.4}%
+\contentsfinish 

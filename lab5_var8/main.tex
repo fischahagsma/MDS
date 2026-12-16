@@ -1,0 +1,331 @@
+\documentclass[a4paper, 12pt]{article}
+
+% Добавляем новые пакеты
+\usepackage[utf8]{inputenc}             % Загружаем пакет с поддержкой кодировки файла и символов
+\usepackage[T1, T2A]{fontenc}           % Кодировки шрифтов для латиницы и кириллицы
+\usepackage[english, russian]{babel}    % Пакет для поддержки русского языка
+\usepackage{ragged2e}                   % Загружаем пакет для выравнивания текста
+\usepackage{graphicx}                   % Загружаем пакет для добавления различной графики (pdf, jpg, png)
+\usepackage{import}                     % Загружаем пакет для продвинутого импорта, в частности изображений pdf_tex из графического редактора inkscape (\import{<path to file>}{<filename>.pdf_tex})
+\usepackage{subcaption}                 % Пакет для поддержки сетки из фигур, например в две колонки или матрицей
+\usepackage{float}                      % Пакет для улучшенного размещения изображенией (ниже используется опция H в команде \begin{figure}[H])
+\usepackage{geometry}                   % Пакет для управления отступами на странице (см. далее вызываем \geometry)
+\usepackage{amsmath}                    % Добавляем крутую поддержку математики, в частности /align
+\usepackage{amsfonts}                   % Пкет с мтематическими шрифтами вроде \mathbb и др.
+\usepackage{tabu}                       % Пакет с прокаченными таблицами
+\usepackage{booktabs}                   % Крутые вертикальные разделители
+\usepackage[dvipsnames]{xcolor}         % Рассширенная поддержка цветов
+\usepackage[colorlinks]{hyperref}
+\usepackage{indentfirst}                % Пакет, чтобы починить красную строку
+\usepackage{textcomp}                   % Прямые кавычки в листинге MATLAB
+\usepackage{listings}                   % Поддержка листингов, оформления кода программы
+\usepackage{src/vpdtitle}               % Титульный лист (смотри файл vpdtitle.sty)
+
+\usepackage{titletoc}
+\dottedcontents{section}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsection}[2.3em]{}{2.3em}{6pt}
+\dottedcontents{subsubsection}[2.3em]{}{2.3em}{6pt}
+
+% Устанавливает отступы на странице
+\geometry{left=2cm, right=2cm, bottom=2cm, top=2cm}
+
+% Настараиваем красивые цвета для ссылок на формулы, фигуры (изображения) и другие элементы.
+\hypersetup{
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan
+}
+
+% Настраиваем супер красивые листинги с попомщью пакетов listings и xcolor
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    upquote=true
+}
+
+\lstset{style=codestyle}
+\lstset{extendedchars=\true}
+\lstset{language=Matlab}
+
+% Кириллица в листингах
+\lstset{literate=
+    {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1 {е}{{\cyre}}1 {ё}{{\cyryo}}1
+    {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1 {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1
+    {н}{{\cyrn}}1 {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1 {у}{{\cyru}}1
+    {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1 {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1
+    {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1 {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+    {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1 {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1
+    {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1 {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1
+    {Н}{{\CYRN}}1 {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1 {У}{{\CYRU}}1
+    {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1 {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1
+    {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1 {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Заполнение титульного листа
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{
+Практическая работа №5\\[2mm]
+Системы с задержками\\[2mm]
+Вариант 8
+}
+
+
+\author{Владимир В. Ананичев}
+\affil{464994, vandmitrievic@mail.ru}
+\author{Даниил А. Юлдашев}
+\affil{468158, fischahagsma@gmail.com}
+\supervisor{Данила М. Семенов}
+
+\date{\today}
+\DeclareMathOperator{\sgn}{sign}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Начала всего-всего текста. Здесь идет сам документ, все пишется именно сюда
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+
+\newpage
+\section{Задание №1}
+
+\subsection{Постановка задачи}
+Дано скалярное уравнение с задержкой $h=2$.
+\begin{equation}\label{eq:scalar}
+    \dot{x}(t)=-\sgn x(t-2),\qquad
+    x(t)=\varphi(t)=
+    \begin{cases}
+        -1, & -2\leq t<-1,\\
+        2t+1, & -1\leq t\leq0.
+    \end{cases}
+\end{equation}
+Построим решение уравнения~\eqref{eq:scalar} методом шагов и найдём период колебаний.
+
+\subsection{Метод шагов}
+Начнём с отрезка $[0,2]$. На нём $t-2\in[-2,0]$, поэтому вместо $x(t-2)$ подставим начальную функцию $\varphi(t-2)$. Найдём момент, в который она меняет знак.
+\[
+    2(t-2)+1=0,\qquad t=\frac32.
+\]
+До этого момента $\varphi(t-2)<0$, а после него $\varphi(t-2)>0$. Значит, сначала $\dot{x}=1$, а затем $\dot{x}=-1$. Учитывая, что $x(0)=1$, получим
+\[
+    x(t)=1+t,\qquad 0\leq t\leq\frac32,\qquad
+    x\left(\frac32\right)=\frac52.
+\]
+Из условия непрерывности найдём решение на оставшейся части первого шага.
+\[
+    x(t)=\frac52-\left(t-\frac32\right)=4-t,\qquad
+    \frac32\leq t\leq2,\qquad x(2)=2.
+\]
+
+На всём отрезке $[0,2]$ решение положительно. Поэтому на следующем шаге $[2,4]$ производная по-прежнему равна $-1$. Получаем $x(t)=4-t$ и $x(4)=0$. Знак производной изменится только через две единицы времени, когда $t-2=4$. К этому моменту $x(6)=-2$.
+
+Дальнейшие вычисления приведены в таблице~\ref{tab:steps}. Знак $x(t-2)$ определяем внутри каждого интервала, а значения на его концах находим по непрерывности.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{@{}ccccc@{}}
+        \toprule
+        Интервал & Знак $x(t-2)$ & $\dot{x}(t)$ & $x(t)$ & $x$ на правом конце\\
+        \midrule
+        $(2,4)$   & $+$ & $-1$ & $4-t$  & $0$\\
+        $(4,6)$   & $+$ & $-1$ & $4-t$  & $-2$\\
+        $(6,8)$   & $-$ & $1$  & $t-8$  & $0$\\
+        $(8,10)$  & $-$ & $1$  & $t-8$  & $2$\\
+        $(10,12)$ & $+$ & $-1$ & $12-t$ & $0$\\
+        \bottomrule
+    \end{tabular}
+    \caption{Решение уравнения~\eqref{eq:scalar} на последовательных шагах}
+    \label{tab:steps}
+\end{table}
+
+\newpage
+\subsection{Период решения}
+Сравним решения на отрезках $[2,4]$ и $[10,12]$. Из таблицы~\ref{tab:steps} получаем
+\[
+    x(t+8)=12-(t+8)=4-t=x(t),\qquad 2\leq t\leq4.
+\]
+Длина каждого отрезка равна задержке $h$. Значит, на следующем шаге совпадут и начальные значения, и правые части уравнения~\eqref{eq:scalar}. Повторяя это рассуждение, получим $x(t+8)=x(t)$ при всех $t\geq2$.
+
+Запишем решение при $t\geq2$. Обозначим через $\theta$ остаток от деления $t-2$ на~8. Тогда
+\[
+    x(t)=
+    \begin{cases}
+        2-\theta, & 0\leq\theta\leq4,\\
+        \theta-6, & 4<\theta<8.
+    \end{cases}
+\]
+На рисунке~\ref{fig:scalar} красным пунктиром показана начальная функция, синим --- полученное решение. Первый максимум равен $2{,}5$. Начиная с $t=2$ решение колеблется от $-2$ до $2$. Расстояние между соседними минимумами равно $14-6=8$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/1.png}
+    \caption{Начальная функция $\varphi(t)$ и решение $x(t)$ при $h=2$}
+    \label{fig:scalar}
+\end{figure}
+
+\newpage
+\section{Задание №2}
+
+\subsection{Постановка задачи}
+Дано уравнение с переменной задержкой
+\begin{equation}\label{eq:raz-system}
+    \dot{x}(t)=-2x(t)+\frac15 x(t-\tau(t)),\qquad
+    0\leq\tau(t)\leq\bar\tau<\infty.
+\end{equation}
+Исследуем устойчивость нулевого решения уравнения~\eqref{eq:raz-system} методом Разумихина.
+
+\subsection{Метод Разумихина}
+Возьмём функцию Ляпунова $V(x)=px^2$ и положим $p=1$. Для краткости обозначим $x=x(t)$ и $y=x(t-\tau(t))$. Найдём производную $V$ вдоль решений уравнения~\eqref{eq:raz-system}.
+\[
+    \dot V=2x\dot x=2x\left(-2x+\frac15y\right)
+    =-4x^2+\frac25xy.
+\]
+Запишем условие Разумихина с коэффициентом $2>1$.
+\[
+    V(x(t+\theta))\leq2V(x(t)),\qquad -\bar\tau\leq\theta\leq0.
+\]
+Так как $-\tau(t)\in[-\bar\tau,0]$, подставим $\theta=-\tau(t)$. Получим $y^2\leq2x^2$. Прибавим к производной неотрицательную величину $2x^2-y^2$.
+\[
+    \dot V\leq\dot V+2x^2-y^2=-2x^2+\frac25xy-y^2.
+\]
+Запишем правую часть в матричном виде.
+\[
+    \dot V\leq
+    \begin{pmatrix}x&y\end{pmatrix}\Psi\begin{pmatrix}x\\y\end{pmatrix},
+    \qquad \Psi=\begin{pmatrix}-2&1/5\\1/5&-1\end{pmatrix}.
+\]
+Проверим по критерию Сильвестра, что матрица $-\Psi$ положительно определена. Найдём её угловые главные миноры.
+\[
+    \Delta_1=2>0,\qquad
+    \Delta_2=\begin{vmatrix}2&-1/5\\-1/5&1\end{vmatrix}
+    =2-\frac1{25}=\frac{49}{25}>0.
+\]
+Оба минора положительны, поэтому $\Psi\prec0$. Положим $c=\lambda_{\min}(-\Psi)>0$. Тогда при выполнении условия Разумихина
+\[
+    \dot V\leq-c(x^2+y^2)\leq-cx^2.
+\]
+Функция $V=x^2$ положительно определена и неограниченно растёт при $|x|\to\infty$. По теореме Разумихина нулевое решение глобально асимптотически устойчиво при любой конечной верхней границе задержки $\bar\tau$.
+
+Рассмотрим неограниченную задержку $\tau(t)=t$. Тогда $x(t-\tau(t))=x(0)$. Решим полученное уравнение.
+\[
+    \dot{x}=-2x+\frac15x(0),\qquad
+    x(t)=\frac{x(0)}{10}\left(1+9e^{-2t}\right).
+\]
+При $x(0)\ne0$ решение стремится к $x(0)/10$, поэтому асимптотической устойчивости в этом случае нет.
+
+
+\newpage
+\section{Задание №3}
+
+\subsection{Постановка задачи}
+Дана система с постоянной задержкой $h=2$.
+\begin{equation}\label{eq:vector}
+    \dot{x}(t)=Ax(t)+A_1x(t-h),\qquad
+    A=\begin{pmatrix}-4&-2\\1&-2\end{pmatrix},\qquad
+    A_1=\begin{pmatrix}1&1\\-1&-3\end{pmatrix}.
+\end{equation}
+Промоделируем систему~\eqref{eq:vector} при ненулевой начальной функции и исследуем устойчивость нулевого решения с помощью функционала Ляпунова--Красовского.
+
+\subsection{Моделирование системы}
+Возьмём $\varphi(t)=x_0=(1,\,-1)^T$ на отрезке $[-2,0]$. На первом шаге $x(t-2)=x_0$, поэтому $\dot{x}=Ax+A_1x_0$. Найдём решение на этом шаге.
+\[
+    x_*=-A^{-1}A_1x_0=\begin{pmatrix}-0{,}4\\0{,}8\end{pmatrix},\qquad
+    x(t)=x_*+e^{At}(x_0-x_*),\qquad 0\leq t\leq2.
+\]
+На каждом следующем шаге берём $x(t-2)$ из решения на предыдущем отрезке. Сравним результат с полученной формулой в 161 точке первого шага. Максимальное расхождение по компонентам составило $4{,}23\cdot10^{-10}$.
+
+На рисунке~\ref{fig:vector} слева показаны обе компоненты решения, справа --- его норма в логарифмическом масштабе. Амплитуда колебаний уменьшается. При $t=0$ норма равна $\sqrt{2}$, при $t=20$ получаем $\|x(20)\|_2\approx0{,}3004$, а при $t=60$ уже $\|x(60)\|_2\approx0{,}00695$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.67\textwidth]{images/2.png}
+    \caption{Компоненты $x_1(t)$, $x_2(t)$ и норма решения при $h=2$}
+    \label{fig:vector}
+\end{figure}
+
+\newpage
+\subsection{Функционал Ляпунова--Красовского}
+На рисунке~\ref{fig:vector} показано решение для одной начальной функции. Проверим устойчивость нулевого решения системы~\eqref{eq:vector} при произвольной непрерывной начальной функции.
+
+Обозначим $x_t(\theta)=x(t+\theta)$, где $-h\leq\theta\leq0$. Возьмём функционал
+\begin{equation}\label{eq:functional}
+    V(x_t)=x^T(t)Px(t)+\int_{t-h}^{t}x^T(s)Qx(s)\,ds,
+\end{equation}
+где
+\[
+    P=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+    Q=\begin{pmatrix}1&1\\1&4\end{pmatrix}.
+\]
+Первые угловые миноры обеих матриц равны единице. Найдём определители.
+\[
+    \det P=1\cdot2-1=1>0,\qquad
+    \det Q=1\cdot4-1=3>0.
+\]
+По критерию Сильвестра $P\succ0$ и $Q\succ0$. Обозначим $x=x(t)$, $y=x(t-h)$ и продифференцируем функционал~\eqref{eq:functional} вдоль решений системы~\eqref{eq:vector}.
+\begin{align*}
+    \dot V
+    &=\dot{x}^TPx+x^TP\dot{x}+x^TQx-y^TQy\\
+    &=(Ax+A_1y)^TPx+x^TP(Ax+A_1y)+x^TQx-y^TQy\\
+    &=x^T(A^TP+PA+Q)x+2x^TPA_1y-y^TQy.
+\end{align*}
+Вычислим матрицы, входящие в производную.
+\[
+    A^TP+PA+Q=\begin{pmatrix}-5&-5\\-5&-8\end{pmatrix},\qquad
+    PA_1=\begin{pmatrix}0&-2\\-1&-5\end{pmatrix}.
+\]
+Введём вектор $z=(x^T,\,y^T)^T$. Тогда $\dot V=z^TWz$, где
+\[
+    W=\begin{pmatrix}A^TP+PA+Q&PA_1\\A_1^TP&-Q\end{pmatrix}
+    =\begin{pmatrix}
+        -5&-5&0&-2\\
+        -5&-8&-1&-5\\
+        0&-1&-1&-1\\
+        -2&-5&-1&-4
+    \end{pmatrix}.
+\]
+Найдём угловые главные миноры матрицы $-W$.
+\[
+    \Delta_1=5,\qquad \Delta_2=15,\qquad \Delta_3=10,\qquad \Delta_4=2.
+\]
+Все четыре минора положительны. Значит, $W\prec0$ и при $c=\lambda_{\min}(-W)>0$ получаем
+\[
+    \dot V\leq-c\|z\|_2^2\leq-c\|x(t)\|_2^2.
+\]
+Оценим сам функционал, учитывая, что $\|x_t\|_\infty=\max_{-h\leq\theta\leq0}\|x(t+\theta)\|_2$.
+\[
+    \lambda_{\min}(P)\|x(t)\|_2^2\leq V(x_t)
+    \leq\bigl(\lambda_{\max}(P)+h\lambda_{\max}(Q)\bigr)\|x_t\|_\infty^2.
+\]
+Следовательно, по теореме Ляпунова--Красовского нулевое решение системы~\eqref{eq:vector} глобально асимптотически устойчиво.
+
+\newpage
+\section{Выводы}
+В первом задании методом шагов решили уравнение с задержкой $h=2$. Первый максимум равен $2{,}5$. Начиная с $t=2$ получили незатухающие колебания с амплитудой~2 и периодом~8.
+
+Во втором задании применили метод Разумихина. При $0\leq\tau(t)\leq\bar\tau<\infty$ нулевое решение глобально асимптотически устойчиво. При $\tau(t)=t$ решение стремится к $x(0)/10$, поэтому ограничение на задержку существенно.
+
+В третьем задании при начальной функции $\varphi(t)=(1,\,-1)^T$ обе компоненты решения затухают. К моменту $t=60$ норма решения уменьшилась с $\sqrt{2}$ до $0{,}00695$. С помощью функционала Ляпунова--Красовского доказали глобальную асимптотическую устойчивость нулевого решения.
+
+\end{document}

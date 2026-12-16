@@ -1,10 +1,10 @@
-\ProvidesPackage{vpdtitle}[2024/01/31 v.01 Titlepage for VPD Subject]
+\ProvidesPackage{src/vpdtitle}[2024/01/31 v.01 Titlepage for VPD Subject]
 
 \usepackage{paracol}                    % Пакет для поддержки многоколоночного текста (нужно было для Титульного листа)
-\usepackage[noblocks]{authblk}          % Пакет удобного использования создания авторов и аффиляции (для Титульного листа)
+\usepackage{authblk}                   % Автор и группа на титульном листе
 \usepackage{geometry}
 
-\geometry{top=2cm, left=2cm, right=2cm, left=2cm}
+\geometry{top=2cm, bottom=2cm, left=2cm, right=2cm}
 
 \renewcommand\Authsep{, }
 \renewcommand\Authand{, \newline }
@@ -58,12 +58,12 @@
         \columnsep = 1cm
         \begin{paracol}{2}
             \begin{leftcolumn}
-                \textbf{Аннтоация} -- \@abstract
+%                \textbf{Аннотация} --- \@abstract
 
                 \vspace{1em}
 
                 \noindent
-                \textbf{Ключевые слова}: \@keywords
+%                \textbf{Ключевые слова}: \@keywords
             \end{leftcolumn}
 
             \begin{rightcolumn}
@@ -72,7 +72,10 @@
                 \textbf{Выполнили}
                 \vspace{1em}
 
-                {\@author}
+                {%
+    \renewcommand{\and}{\par\vspace{\affilsep}}%
+    \@author\par
+}
 
                 \vspace{1em}
 

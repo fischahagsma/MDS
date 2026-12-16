@@ -20,13 +20,12 @@ lambda_c = eig(Ac)               % eigenvalues of the closed-loop system
 [t3, x3] = ode45(@(t, x) (A + k_star*eye(3))*x, [0 2*8.0], x0, opts);
 
 T = {t1, t2, t3}; X = {x1, x2, x3};
-names = {'Open-loop system', 'Closed-loop system, k = k^* - 1', 'Boundary case, k = k^*'};
 for i = 1:3
     figure; hold on;
     plot(T{i}, X{i}(:,1), 'b-',  'LineWidth', 1.5);
     plot(T{i}, X{i}(:,2), 'r--', 'LineWidth', 1.5);
     plot(T{i}, X{i}(:,3), 'g-.', 'LineWidth', 1.5);
     hold off; grid on;
-    xlabel('t'); ylabel('x(t)'); title(names{i});
+    xlabel('t'); ylabel('x(t)');
     legend('x_1', 'x_2', 'x_3');
 end
